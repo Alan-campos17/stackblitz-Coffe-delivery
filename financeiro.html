@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Delivery - Financeiro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center">
+        <a href="admin.html" class="flex items-center">
+          <i class="fas fa-mug-hot text-2xl text-amber-600 mr-3"></i>
+          <h1 class="text-2xl font-bold text-gray-800">Financeiro</h1>
+        </a>
+      </div>
+      <div class="flex items-center space-x-6">
+        <button id="themeToggle" class="p-2 hover:opacity-75 transition-opacity">
+          <i class="fas fa-moon text-xl"></i>
+        </button>
+        <a href="admin.html" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition-colors">
+          Voltar
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto p-6 space-y-6">
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 shadow-lg">
+        <p class="text-green-700 text-sm font-semibold mb-2">Saldo Atual</p>
+        <h3 id="saldoAtual" class="text-3xl font-bold text-green-900">R$ 0,00</h3>
+        <p class="text-green-600 text-xs mt-2">Total disponível</p>
+      </div>
+
+      <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 shadow-lg">
+        <p class="text-blue-700 text-sm font-semibold mb-2">Entradas</p>
+        <h3 id="totalEntradas" class="text-3xl font-bold text-blue-900">R$ 0,00</h3>
+        <p class="text-blue-600 text-xs mt-2">Hoje</p>
+      </div>
+
+      <div class="bg-gradient-to-br from-red-50 to-red-100 rounded-2xl p-6 shadow-lg">
+        <p class="text-red-700 text-sm font-semibold mb-2">Saídas</p>
+        <h3 id="totalSaidas" class="text-3xl font-bold text-red-900">R$ 0,00</h3>
+        <p class="text-red-600 text-xs mt-2">Hoje</p>
+      </div>
+
+      <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-6 shadow-lg">
+        <p class="text-purple-700 text-sm font-semibold mb-2">Lucro Líquido</p>
+        <h3 id="lucroLiquido" class="text-3xl font-bold text-purple-900">R$ 0,00</h3>
+        <p class="text-purple-600 text-xs mt-2">Resultado</p>
+      </div>
+    </div>
+
+    <!-- Period Filter -->
+    <div class="bg-white rounded-2xl p-6 shadow-lg">
+      <h3 class="text-lg font-bold text-gray-800 mb-4">Filtrar por Período</h3>
+      <div class="flex flex-col md:flex-row gap-4">
+        <select id="periodFilter" class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <option value="today">Hoje</option>
+          <option value="week">Esta Semana</option>
+          <option value="month">Este Mês</option>
+          <option value="custom">Personalizado</option>
+        </select>
+        <input type="date" id="startDate" class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500">
+        <input type="date" id="endDate" class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500">
+        <button id="filterBtn" class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-2 rounded-lg transition-colors">
+          Filtrar
+        </button>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Cash Flow Chart -->
+      <div class="bg-white rounded-2xl p-6 shadow-lg">
+        <h3 class="text-lg font-bold text-gray-800 mb-4">Fluxo de Caixa</h3>
+        <canvas id="cashflowChart"></canvas>
+      </div>
+
+      <!-- Expense Categories -->
+      <div class="bg-white rounded-2xl p-6 shadow-lg">
+        <h3 class="text-lg font-bold text-gray-800 mb-4">Categorias de Saída</h3>
+        <canvas id="expenseCategoryChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Income Categories -->
+    <div class="bg-white rounded-2xl p-6 shadow-lg">
+      <h3 class="text-lg font-bold text-gray-800 mb-4">Método de Recebimento</h3>
+      <canvas id="incomeMethodChart"></canvas>
+    </div>
+
+    <!-- Transactions Table -->
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+      <div class="p-6 border-b">
+        <div class="flex justify-between items-center">
+          <h3 class="text-lg font-bold text-gray-800">Histórico de Transações</h3>
+          <button class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg transition-colors" onclick="openNewTransactionModal()">
+            <i class="fas fa-plus mr-2"></i>Nova Transação
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead class="bg-gray-100 border-b">
+            <tr>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Data</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Tipo</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Categoria</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Valor</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Descrição</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="transactionsTableBody" class="divide-y">
+            <!-- Loaded dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- New Transaction Modal -->
+    <div id="newTransactionModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+      <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4">
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="text-2xl font-bold text-gray-800">Nova Transação</h3>
+          <button onclick="closeNewTransactionModal()" class="text-gray-600 hover:text-gray-800">
+            <i class="fas fa-times text-2xl"></i>
+          </button>
+        </div>
+
+        <form id="newTransactionForm" class="space-y-4">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Tipo</label>
+            <select id="newTransType" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500" required>
+              <option value="">Selecione...</option>
+              <option value="entrada">Entrada</option>
+              <option value="saida">Saída</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Categoria</label>
+            <select id="newTransCategory" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500" required>
+              <option value="">Selecione...</option>
+              <option value="venda">Venda</option>
+              <option value="pix">PIX</option>
+              <option value="cartao">Cartão</option>
+              <option value="dinheiro">Dinheiro</option>
+              <option value="ingredientes">Ingredientes</option>
+              <option value="embalagens">Embalagens</option>
+              <option value="funcionarios">Funcionários</option>
+              <option value="delivery">Delivery</option>
+              <option value="marketing">Marketing</option>
+              <option value="outro">Outro</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Valor</label>
+            <input type="number" id="newTransAmount" step="0.01" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500" required>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Descrição</label>
+            <textarea id="newTransDescription" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500 resize-none" rows="3"></textarea>
+          </div>
+
+          <div class="flex gap-4 pt-4">
+            <button type="submit" class="flex-1 bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2 rounded-lg transition-colors">
+              Salvar
+            </button>
+            <button type="button" onclick="closeNewTransactionModal()" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-2 rounded-lg transition-colors">
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="financeiro.js"></script>
+</body>
+</html>

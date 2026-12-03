@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Café Delivery - Seu café favorito em casa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+      <div class="container mx-auto px-4 py-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center">
+            <div
+              class="w-10 h-10 bg-amber-600 rounded-full flex items-center justify-center mr-3"
+            >
+              <i class="fas fa-mug-hot text-white text-xl"></i>
+            </div>
+            <h1 class="text-2xl font-bold text-amber-800">Café Delivery</h1>
+          </div>
+
+          <nav class="hidden md:flex space-x-8">
+            <a
+              href="#inicio"
+              class="text-gray-700 hover:text-amber-600 transition-colors"
+              >Início</a
+            >
+            <a
+              href="#menu"
+              class="text-gray-700 hover:text-amber-600 transition-colors"
+              >Menu</a
+            >
+            <a
+              href="#sobre"
+              class="text-gray-700 hover:text-amber-600 transition-colors"
+              >Sobre</a
+            >
+            <a
+              href="#contato"
+              class="text-gray-700 hover:text-amber-600 transition-colors"
+              >Contato</a
+            >
+          </nav>
+
+          <div class="flex items-center space-x-4">
+            <button
+              id="themeToggle"
+              class="p-2 hover:opacity-75 transition-opacity"
+              title="Alternar modo"
+            >
+              <i class="fas fa-moon text-xl"></i>
+            </button>
+            <button
+              id="cartBtn"
+              class="relative p-2 text-gray-700 hover:text-amber-600 transition-colors"
+            >
+              <i class="fas fa-shopping-cart text-xl"></i>
+              <span
+                id="cartCount"
+                class="absolute -top-1 -right-1 bg-amber-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hidden"
+                >0</span
+              >
+            </button>
+            <button
+              id="loginBtn"
+              class="bg-amber-600 text-white px-6 py-2 rounded-full hover:bg-amber-700 transition-colors"
+            >
+              Entrar
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-bg text-white">
+      <div class="container mx-auto px-4 py-20">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <h2 class="text-4xl md:text-6xl font-extrabold mb-6 drop-shadow-lg" style="color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,0.4), 0 0 40px rgba(255,160,0,0.3);">
+              Seu café favorito entregue na sua porta
+            </h2>
+            <p class="text-xl md:text-2xl mb-10 font-semibold drop-shadow-md" style="color: #ffd699; text-shadow: 0 1px 8px rgba(0,0,0,0.3);">
+              Descubra os melhores grãos selecionados e receba em casa com todo
+              o sabor e aroma que você merece.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <button
+                class="px-8 py-4 rounded-full text-lg font-bold shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-200"
+                style="background: linear-gradient(135deg, #ff8c00, #e65100); color: #fff; border: 2px solid rgba(255,255,255,0.2);"
+              >
+                Fazer Pedido
+              </button>
+              <button
+                class="px-8 py-4 rounded-full text-lg font-bold shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-200"
+                style="background: rgba(255,255,255,0.15); color: #ffd699; border: 2px solid #ffd699; backdrop-filter: blur(8px);"
+                onmouseover="this.style.background='#fff'; this.style.color='#5d3a1a';"
+                onmouseout="this.style.background='rgba(255,255,255,0.15)'; this.style.color='#ffd699';"
+              >
+                Ver Menu
+              </button>
+            </div>
+          </div>
+          <div class="relative">
+            <img
+              src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/aa5fd3ea-c67e-4996-986e-a42e8020029c.png"
+              alt="Café artesanal em xícara branca com grãos torrados ao fundo e vapor saindo da bebida"
+              class="rounded-2xl shadow-2xl"
+            />
+            <div
+              class="absolute -bottom-4 -right-4 bg-white p-6 rounded-2xl shadow-xl"
+            >
+              <div class="text-center">
+                <div class="text-amber-600 text-3xl font-bold">4.9</div>
+                <div class="text-gray-606">Avaliação média</div>
+                <div class="text-amber-400">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star-half-alt"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+            Nosso Menu
+          </h2>
+          <p class="text-gray-600 text-lg">
+            Selecione entre nossa variedade de cafés especiais
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Coffee Item 1 -->
+          <div class="coffee-card bg-white rounded-2xl shadow-lg p-6">
+            <img
+              src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/dcd43dd4-30f0-44b4-9f57-e2b89c06d35d.png"
+              alt="Espresso cremoso em xícara pequena com grãos de café arábica ao redor"
+              class="w-full h-48 object-cover rounded-xl mb-4"
+            />
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">
+              Espresso Premium
+            </h3>
+            <p class="text-gray-600 mb-4">
+              Café intenso com notas de chocolate e caramelo. Perfeito para quem
+              aprecia sabores robustos.
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="text-2xl font-bold text-amber-600">R$ 12,90</span>
+              <button
+                class="add-to-cart bg-amber-600 text-white px-4 py-2 rounded-lg hover:bg-amber-700 transition-colors"
+                data-id="1"
+                data-name="Espresso Premium"
+                data-price="12.90"
+              >
+                Adicionar
+              </button>
+            </div>
+          </div>
+
+          <!-- Coffee Item 2 -->
+          <div class="coffee-card bg-white rounded-2xl shadow-lg p-6">
+            <img
+              src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2cb121b2-56e2-4816-90ff-33df7ab99808.png"
+              alt="Cappuccino com arte latte e canela polvilhada em copo de vidro transparente"
+              class="w-full h-48 object-cover rounded-xl mb-4"
+            />
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">
+              Cappuccino Cremoso
+            </h3>
+            <p class="text-gray-600 mb-4">
+              Leite vaporizado perfeito com espresso suave. Finalizado com
+              canela e chocolate.
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="text-2xl font-bold text-amber-600">R$ 15,90</span>
+              <button
+                class="add-to-cart bg-amber-600 text-white px-4 py-2 rounded-lg hover:bg-amber-700 transition-colors"
+                data-id="2"
+                data-name="Cappuccino Cremoso"
+                data-price="15.90"
+              >
+                Adicionar
+              </button>
+            </div>
+          </div>
+
+          <!-- Coffee Item 3 -->
+          <div class="coffee-card bg-white rounded-2xl shadow-lg p-6">
+            <img
+              src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8e7ec53b-1eee-42f8-ad6d-8726b02134ed.png"
+              alt="Latte macchiato em camadas com grãos de café especial e canela"
+              class="w-full h-48 object-cover rounded-xl mb-4"
+            />
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">
+              Latte Macchiato
+            </h3>
+            <p class="text-gray-600 mb-4">
+              Camadas perfeitas de espresso, leite vaporizado e espuma. Suave e
+              elegante.
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="text-2xl font-bold text-amber-600">R$ 16,50</span>
+              <button
+                class="add-to-cart bg-amber-600 text-white px-4 py-2 rounded-lg hover:bg-amber-700 transition-colors"
+                data-id="3"
+                data-name="Latte Macchiato"
+                data-price="16.50"
+              >
+                Adicionar
+              </button>
+            </div>
+          </div>
+
+          <!-- Coffee Item 4 -->
+          <div class="coffee-card bg-white rounded-2xl shadow-lg p-6">
+            <img
+              src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/fab6e22e-aa30-473c-884c-f0453724d758.png"
+              alt="Café gelado com gelo e calda de caramelo em copo alto com canudo"
+              class="w-full h-48 object-cover rounded-xl mb-4"
+            />
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">
+              Iced Coffee Caramelo
+            </h3>
+            <p class="text-gray-600 mb-4">
+              Café gelado refrescante com calda de caramelo artesanal e leite.
+              Perfeito para dias quentes.
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="text-2xl font-bold text-amber-600">R$ 18,90</span>
+              <button
+                class="add-to-cart bg-amber-600 text-white px-4 py-2 rounded-lg hover:bg-amber-700 transition-colors"
+                data-id="4"
+                data-name="Iced Coffee Caramelo"
+                data-price="18.90"
+              >
+                Adicionar
+              </button>
+            </div>
+          </div>
+
+          <!-- Coffee Item 5 -->
+          <div class="coffee-card bg-white rounded-2xl shadow-lg p-6">
+            <img
+              src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/11775061-ef26-4ea6-a91a-80bd781cb687.png"
+              alt="Mocha com chantilly e raspas de chocolate em xícara de cerâmica"
+              class="w-full h-48 object-cover rounded-xl mb-4"
+            />
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">
+              Mocha Chocolate
+            </h3>
+            <p class="text-gray-600 mb-4">
+              Combinação perfeita de espresso, chocolate e leite. Finalizado com
+              chantilly.
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="text-2xl font-bold text-amber-600">R$ 17,50</span>
+              <button
+                class="add-to-cart bg-amber-600 text-white px-4 py-2 rounded-lg hover:bg-amber-700 transition-colors"
+                data-id="5"
+                data-name="Mocha Chocolate"
+                data-price="17.50"
+              >
+                Adicionar
+              </button>
+            </div>
+          </div>
+
+          <!-- Coffee Item 6 -->
+          <div class="coffee-card bg-white rounded-2xl shadow-lg p-6">
+            <img
+              src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5e5148f5-a416-4395-8161-0f2defa3f139.png"
+              alt="Café coado em chemex com grãos especiais e equipamentos de preparo ao fundo"
+              class="w-full h-48 object-cover rounded-xl mb-4"
+            />
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">
+              Café Especial Coado
+            </h3>
+            <p class="text-gray-600 mb-4">
+              Grãos especiais preparados no método Chemex. Sabores complexos e
+              aroma intenso.
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="text-2xl font-bold text-amber-600">R$ 14,90</span>
+              <button
+                class="add-to-cart bg-amber-600 text-white px-4 py-2 rounded-lg hover:bg-amber-700 transition-colors"
+                data-id="6"
+                data-name="Café Especial Coado"
+                data-price="14.90"
+              >
+                Adicionar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div
+      id="loginModal"
+      class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center"
+    >
+      <div class="w-full max-w-4xl mx-4 flex rounded-3xl overflow-hidden shadow-2xl">
+        <!-- Left Side - Splash -->
+        <div
+          class="hidden md:flex md:w-1/2 bg-gradient-to-br from-amber-300 to-amber-500 flex-col items-center justify-center p-12 relative"
+        >
+          <div class="text-center">
+            <div class="mb-8">
+              <div
+                class="w-32 h-32 mx-auto bg-amber-200 rounded-3xl flex items-center justify-center shadow-lg"
+              >
+                <i class="fas fa-mug-hot text-amber-800 text-6xl"></i>
+              </div>
+            </div>
+            <h2 class="text-4xl font-bold text-amber-900 mb-4">Café Delivery</h2>
+            <p class="text-amber-800 text-lg">Seu café favorito a um clique</p>
+          </div>
+          <div class="absolute bottom-8 text-center text-amber-800">
+            <p class="text-sm">Powered by Café Delivery</p>
+            <p class="text-xs">www.cafedelivery.com</p>
+          </div>
+        </div>
+
+        <!-- Right Side - Login Form -->
+        <div class="w-full md:w-1/2 bg-brown-600 p-8 md:p-12">
+          <div class="flex justify-between items-start mb-8">
+            <div class="flex items-center">
+              <div
+                class="w-12 h-12 bg-amber-300 rounded-xl flex items-center justify-center mr-3"
+              >
+                <i class="fas fa-mug-hot text-amber-800 text-2xl"></i>
+              </div>
+              <div>
+                <h3 class="text-2xl font-bold text-amber-200">Café Delivery</h3>
+                <p class="text-amber-300 text-sm">Bem-vindo de volta</p>
+              </div>
+            </div>
+            <button id="closeLogin" class="text-amber-200 hover:text-amber-100">
+              <i class="fas fa-times text-2xl"></i>
+            </button>
+          </div>
+
+          <form id="loginForm" class="space-y-6">
+            <div>
+              <input
+                type="email"
+                id="emailInput"
+                placeholder="Digite seu Email"
+                class="w-full px-4 py-3 rounded-lg bg-white text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-400"
+                required
+              />
+            </div>
+
+            <div>
+              <input
+                type="password"
+                id="passwordInput"
+                placeholder="Digite sua Senha"
+                class="w-full px-4 py-3 rounded-lg bg-white text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-400"
+                required
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-lg transition-colors"
+            >
+              Login
+            </button>
+
+            <div class="relative">
+              <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-amber-300"></div>
+              </div>
+              <div class="relative flex justify-center text-sm">
+                <span class="px-4 bg-brown-600 text-amber-200">Ou</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <button
+                type="button"
+                class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition-colors flex items-center justify-center"
+              >
+                <i class="fab fa-facebook-f mr-2"></i>
+                Facebook
+              </button>
+              <button
+                type="button"
+                class="bg-cyan-500 hover:bg-cyan-600 text-white font-semibold py-3 rounded-lg transition-colors flex items-center justify-center"
+              >
+                <i class="fab fa-twitter mr-2"></i>
+                Twitter
+              </button>
+            </div>
+
+            <div class="text-center text-amber-200">
+              <p>
+                Não tem conta?
+                <a href="#" id="registerLink" class="text-amber-400 hover:text-amber-300 font-semibold"
+                  >Registrar</a
+                >
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div
+      id="cartModal"
+      class="fixed inset-0 bg-black bg-opacity-50 hidden z-50"
+    >
+      <div
+        class="fixed right-0 top-0 h-full w-full md:w-96 bg-white shadow-2xl overflow-y-auto"
+      >
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-2xl font-bold text-gray-800">Seu Carrinho</h3>
+            <button id="closeCart" class="text-gray-500 hover:text-gray-700">
+              <i class="fas fa-times text-xl"></i>
+            </button>
+          </div>
+
+          <div id="cartItems" class="space-y-4 mb-6">
+            <!-- Cart items will be added here dynamically -->
+          </div>
+
+          <div class="border-t pt-4 mb-6">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-gray-600">Subtotal</span>
+              <span id="cartSubtotal" class="font-semibold">R$ 0,00</span>
+            </div>
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-gray-600">Taxa de entrega</span>
+              <span class="font-semibold">R$ 5,00</span>
+            </div>
+            <div class="flex justify-between items-center text-xl font-bold">
+              <span>Total</span>
+              <span id="cartTotal">R$ 5,00</span>
+            </div>
+          </div>
+
+          <button
+            id="checkoutBtn"
+            class="w-full btn-primary py-4 rounded-lg text-lg font-semibold"
+          >
+            Finalizar Pedido
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-amber-50">
+      <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-amber-600 rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <i class="fas fa-truck text-white text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Entrega Rápida</h3>
+            <p class="text-gray-600">
+              Entregamos em até 30 minutos na sua região
+            </p>
+          </div>
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-amber-600 rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <i class="fas fa-seedling text-white text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Grãos Selecionados</h3>
+            <p class="text-gray-600">100% arábica de fazendas sustentáveis</p>
+          </div>
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-amber-600 rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <i class="fas fa-medal text-white text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Qualidade Premium</h3>
+            <p class="text-gray-600">
+              Baristas profissionais preparam cada pedido
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+      <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-4 gap-8">
+          <div>
+            <h4 class="text-xl font-bold mb-4">Café Delivery</h4>
+            <p class="text-gray-400">
+              Seu café favorito entregue com amor e qualidade.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold mb-4">Links Rápidos</h4>
+            <ul class="space-y-2">
+              <li>
+                <a href="#menu" class="text-gray-400 hover:text-white">Menu</a>
+              </li>
+              <li>
+                <a href="#sobre" class="text-gray-400 hover:text-white"
+                  >Sobre Nós</a
+                >
+              </li>
+              <li>
+                <a href="#contato" class="text-gray-400 hover:text-white"
+                  >Contato</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold mb-4">Contato</h4>
+            <div class="space-y-2 text-gray-400">
+              <p><i class="fas fa-phone mr-2"></i> (43) 99999-9999</p>
+              <p>
+                <i class="fas fa-envelope mr-2"></i> contato@cafedelivery.com
+              </p>
+            </div>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold mb-4">Siga-nos</h4>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-amber-600"
+              >
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-amber-600"
+              >
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-amber-600"
+              >
+                <i class="fab fa-whatsapp"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

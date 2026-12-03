@@ -1,0 +1,306 @@
+body {
+  background-color: #cc802f !important;
+}
+
+.hero-bg {
+  background: linear-gradient(135deg, #8b4513 0%, #5d3a1a 100%);
+}
+
+.btn-primary {
+  background-color: #5d3a1a;
+  color: #d4a574;
+}
+
+.btn-primary:hover {
+  background-color: #3e2723;
+}
+
+header {
+  background-color: #351f1b !important;
+  border-bottom: 2px solid #8b4513;
+}
+
+header h1 {
+  color: #b66208 !important;
+}
+
+header nav a {
+  color: #ee7e07 !important;
+}
+
+header nav a:hover {
+  color: #c58e17 !important;
+}
+
+header button {
+  color: #d4a574 !important;
+}
+
+header .bg-amber-600 {
+  background-color: #8b4513 !important;
+}
+
+header button.bg-amber-600 {
+  background-color: #8b4513 !important;
+  color: #d4a574 !important;
+}
+
+header button.bg-amber-600:hover {
+  background-color: #5d3a1a !important;
+}
+
+#menu {
+  background-color: #d4a574 !important;
+}
+
+.coffee-card {
+  background-color: #f4e4c1 !important;
+  border: 2px solid #8b4513;
+}
+
+.coffee-card h3 {
+  color: #3e2723 !important;
+}
+
+.coffee-card .text-gray-600 {
+  color: #5d3a1a !important;
+}
+
+.coffee-card .text-amber-600 {
+  color: #8b4513 !important;
+}
+
+.coffee-card .add-to-cart {
+  background-color: #8b4513 !important;
+  color: #f4e4c1 !important;
+}
+
+.coffee-card .add-to-cart:hover {
+  background-color: #5d3a1a !important;
+}
+
+#cartModal .bg-white {
+  background-color: #3e2723 !important;
+}
+
+#cartModal h3 {
+  color: #d4a574 !important;
+}
+
+#cartModal .text-gray-600 {
+  color: #d4a574 !important;
+}
+
+#cartModal .bg-gray-50 {
+  background-color: #5d3a1a !important;
+}
+
+#cartModal .text-gray-800 {
+  color: #f4e4c1 !important;
+}
+
+#cartModal .text-amber-600 {
+  color: #d4a574 !important;
+}
+
+.bg-amber-50 {
+  background-color: #f4e4c1 !important;
+}
+
+.bg-amber-50 h3 {
+  color: #3e2723 !important;
+}
+
+.bg-amber-50 .text-gray-600 {
+  color: #5d3a1a !important;
+}
+
+.bg-amber-50 .bg-amber-600 {
+  background-color: #8b4513 !important;
+}
+
+footer {
+  background-color: #1a1a1a !important;
+}
+
+footer h4 {
+  color: #d4a574 !important;
+}
+
+.text-gray-400 {
+  color: #a0826d !important;
+}
+
+footer .bg-gray-700 {
+  background-color: #3e2723 !important;
+}
+
+footer .bg-gray-700:hover {
+  background-color: #8b4513 !important;
+}
+
+.remove-item:hover {
+  transform: scale(1.1);
+}
+
+.coffee-card img {
+  transition: transform 0.3s ease;
+}
+
+.coffee-card:hover img {
+  transform: scale(1.05);
+}
+
+.text-amber-400 i {
+  margin: 0 1px;
+}
+
+.container {
+  max-width: 1200px;
+}
+
+section {
+  scroll-margin-top: 80px;
+}
+
+footer a:hover {
+  color: #d4a574 !important;
+  transition: color 0.2s ease;
+}
+
+footer .flex a {
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+footer .flex a:hover {
+  transform: translateY(-2px);
+}
+
+.bg-brown-600 {
+  background-color: #8B6F47;
+}
+
+#loginModal input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.3);
+}
+
+html.dark-mode {
+  background-color: #1a1a1a !important;
+}
+
+html.dark-mode body {
+  background-color: #1a1a1a !important;
+  color: #e5e5e5;
+}
+
+html.dark-mode header {
+  background-color: #0d0d0d !important;
+  border-bottom-color: #5d3a1a !important;
+}
+
+html.dark-mode header h1,
+html.dark-mode header nav a {
+  color: #d4a574 !important;
+}
+
+html.dark-mode header nav a:hover {
+  color: #f4e4c1 !important;
+}
+
+html.dark-mode .hero-bg {
+  background: linear-gradient(135deg, #5d3a1a 0%, #3e2723 100%) !important;
+}
+
+html.dark-mode #menu {
+  background-color: #2a2a2a !important;
+}
+
+html.dark-mode .coffee-card {
+  background-color: #2a2a2a !important;
+  border-color: #5d3a1a !important;
+  color: #e5e5e5;
+}
+
+html.dark-mode .coffee-card h3 {
+  color: #f4e4c1 !important;
+}
+
+html.dark-mode .coffee-card .text-gray-600 {
+  color: #b0a080 !important;
+}
+
+html.dark-mode .coffee-card .text-amber-600 {
+  color: #d4a574 !important;
+}
+
+html.dark-mode .coffee-card .add-to-cart {
+  background-color: #5d3a1a !important;
+  color: #f4e4c1 !important;
+}
+
+html.dark-mode .coffee-card .add-to-cart:hover {
+  background-color: #8b4513 !important;
+}
+
+html.dark-mode .bg-amber-50 {
+  background-color: #2a2a2a !important;
+}
+
+html.dark-mode .bg-amber-50 h3,
+html.dark-mode .bg-amber-50 .text-gray-600 {
+  color: #e5e5e5 !important;
+}
+
+html.dark-mode .bg-amber-50 .text-gray-600 {
+  color: #b0a080 !important;
+}
+
+html.dark-mode #cartModal .bg-white {
+  background-color: #1a1a1a !important;
+  border-left: 1px solid #5d3a1a;
+}
+
+html.dark-mode #cartModal h3 {
+  color: #d4a574 !important;
+}
+
+html.dark-mode #cartModal .text-gray-600 {
+  color: #b0a080 !important;
+}
+
+html.dark-mode #cartModal .text-gray-800 {
+  color: #fcf5f5 !important;
+}
+
+html.dark-mode #cartModal .bg-gray-50 {
+  background-color: #2a2a2a !important;
+}
+
+html.dark-mode #cartModal .text-amber-600 {
+  color: #d4a574 !important;
+}
+
+html.dark-mode footer {
+  background-color: #0d0d0d !important;
+}
+
+html.dark-mode footer h4 {
+  color: #d4a574 !important;
+}
+
+html.dark-mode .text-gray-400 {
+  color: #808080 !important;
+}
+
+html.dark-mode footer .bg-gray-700 {
+  background-color: #3e2723 !important;
+}
+
+html.dark-mode footer .bg-gray-700:hover {
+  background-color: #5d3a1a !important;
+}
+
+html.dark-mode #themeToggle {
+  color: #d4a574;
+}

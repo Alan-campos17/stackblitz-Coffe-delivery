@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Delivery - Painel Administrativo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center">
+        <i class="fas fa-mug-hot text-2xl text-amber-600 mr-3"></i>
+        <h1 class="text-2xl font-bold text-gray-800">Café Delivery Admin</h1>
+      </div>
+      <div class="flex items-center space-x-6">
+        <button id="themeToggle" class="p-2 hover:opacity-75 transition-opacity">
+          <i class="fas fa-moon text-xl"></i>
+        </button>
+        <div class="flex items-center space-x-3">
+          <div class="text-right">
+            <p id="userName" class="font-semibold text-gray-800">Admin</p>
+            <p class="text-sm text-gray-600">Administrador</p>
+          </div>
+          <button id="logoutBtn" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors">
+            Sair
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <div class="flex">
+    <aside id="sidebar" class="w-64 bg-white shadow-lg hidden md:block sticky top-16 h-screen overflow-y-auto">
+      <nav class="p-6 space-y-4">
+        <button class="menu-item w-full flex items-center space-x-3 px-4 py-3 bg-amber-100 text-amber-900 rounded-lg transition-colors" data-page="dashboard">
+          <i class="fas fa-chart-line"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="menu-item w-full flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors" data-page="orders">
+          <i class="fas fa-shopping-bag"></i>
+          <span>Pedidos</span>
+        </button>
+        <button class="menu-item w-full flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors" data-page="financial">
+          <i class="fas fa-money-bill-wave"></i>
+          <span>Financeiro</span>
+        </button>
+        <button class="menu-item w-full flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors" data-page="stock">
+          <i class="fas fa-boxes"></i>
+          <span>Estoque</span>
+        </button>
+        <button class="menu-item w-full flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors" data-page="products">
+          <i class="fas fa-coffee"></i>
+          <span>Produtos</span>
+        </button>
+        <button class="menu-item w-full flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors" data-page="reports">
+          <i class="fas fa-file-pdf"></i>
+          <span>Relatórios</span>
+        </button>
+        <button class="menu-item w-full flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors" data-page="users">
+          <i class="fas fa-users"></i>
+          <span>Usuários</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Mobile Menu Button -->
+    <button id="mobileMenuBtn" class="fixed bottom-6 right-6 md:hidden bg-amber-600 text-white p-4 rounded-full shadow-lg z-30">
+      <i class="fas fa-bars text-xl"></i>
+    </button>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <!-- Dashboard Page -->
+      <div id="dashboardPage" class="page-content p-6 space-y-6">
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Total Vendido -->
+          <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-green-700 text-sm font-semibold mb-2">Total Vendido</p>
+                <h3 id="totalVendas" class="text-3xl font-bold text-green-900">R$ 0,00</h3>
+                <p class="text-green-600 text-xs mt-2">Hoje</p>
+              </div>
+              <div class="bg-green-200 p-3 rounded-xl">
+                <i class="fas fa-cash-register text-green-700 text-xl"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lucro -->
+          <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-blue-700 text-sm font-semibold mb-2">Lucro do Dia</p>
+                <h3 id="lucroHoje" class="text-3xl font-bold text-blue-900">R$ 0,00</h3>
+                <p class="text-blue-600 text-xs mt-2">Líquido</p>
+              </div>
+              <div class="bg-blue-200 p-3 rounded-xl">
+                <i class="fas fa-chart-pie text-blue-700 text-xl"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quantidade Pedidos -->
+          <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-purple-700 text-sm font-semibold mb-2">Pedidos Hoje</p>
+                <h3 id="qtdPedidos" class="text-3xl font-bold text-purple-900">0</h3>
+                <p class="text-purple-600 text-xs mt-2">Pedidos</p>
+              </div>
+              <div class="bg-purple-200 p-3 rounded-xl">
+                <i class="fas fa-shopping-bag text-purple-700 text-xl"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ticket Médio -->
+          <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-orange-700 text-sm font-semibold mb-2">Ticket Médio</p>
+                <h3 id="ticketMedio" class="text-3xl font-bold text-orange-900">R$ 0,00</h3>
+                <p class="text-orange-600 text-xs mt-2">Por pedido</p>
+              </div>
+              <div class="bg-orange-200 p-3 rounded-xl">
+                <i class="fas fa-receipt text-orange-700 text-xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Vendas por Hora -->
+          <div class="bg-white rounded-2xl p-6 shadow-lg">
+            <h3 class="text-lg font-bold text-gray-800 mb-4">Vendas por Hora</h3>
+            <canvas id="salesChart"></canvas>
+          </div>
+
+          <!-- Produtos Mais Vendidos -->
+          <div class="bg-white rounded-2xl p-6 shadow-lg">
+            <h3 class="text-lg font-bold text-gray-800 mb-4">Produtos Mais Vendidos</h3>
+            <canvas id="topProductsChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Secondary Charts -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Lucro Semanal -->
+          <div class="bg-white rounded-2xl p-6 shadow-lg">
+            <h3 class="text-lg font-bold text-gray-800 mb-4">Lucro Semanal</h3>
+            <canvas id="weeklyProfitChart"></canvas>
+          </div>
+
+          <!-- Métodos de Pagamento -->
+          <div class="bg-white rounded-2xl p-6 shadow-lg">
+            <h3 class="text-lg font-bold text-gray-800 mb-4">Métodos de Pagamento</h3>
+            <canvas id="paymentMethodsChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="bg-white rounded-2xl p-6 shadow-lg">
+          <h3 class="text-lg font-bold text-gray-800 mb-4">Ações Rápidas</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <button class="bg-amber-100 hover:bg-amber-200 text-amber-900 p-4 rounded-xl transition-colors text-center" onclick="navigateTo('orders')">
+              <i class="fas fa-plus text-2xl mb-2 block"></i>
+              <span class="font-semibold">Novo Pedido</span>
+            </button>
+            <button class="bg-blue-100 hover:bg-blue-200 text-blue-900 p-4 rounded-xl transition-colors text-center" onclick="navigateTo('stock')">
+              <i class="fas fa-restock text-2xl mb-2 block"></i>
+              <span class="font-semibold">Atualizar Estoque</span>
+            </button>
+            <button class="bg-green-100 hover:bg-green-200 text-green-900 p-4 rounded-xl transition-colors text-center" onclick="navigateTo('financial')">
+              <i class="fas fa-money-check text-2xl mb-2 block"></i>
+              <span class="font-semibold">Registrar Saída</span>
+            </button>
+            <button class="bg-purple-100 hover:bg-purple-200 text-purple-900 p-4 rounded-xl transition-colors text-center" onclick="navigateTo('reports')">
+              <i class="fas fa-download text-2xl mb-2 block"></i>
+              <span class="font-semibold">Exportar Relatório</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders Page -->
+      <div id="ordersPage" class="page-content hidden p-6 space-y-6">
+        <div class="flex justify-between items-center">
+          <h2 class="text-3xl font-bold text-gray-800">Gestão de Pedidos</h2>
+          <button class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-2 rounded-lg transition-colors" onclick="openNewOrderModal()">
+            <i class="fas fa-plus mr-2"></i>Novo Pedido
+          </button>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead class="bg-gray-100 border-b">
+                <tr>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">ID</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Cliente</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Valor</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Status</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Pagamento</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Horário</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody" class="divide-y">
+                <!-- Loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Financial Page -->
+      <div id="financialPage" class="page-content hidden p-6 space-y-6">
+        <h2 class="text-3xl font-bold text-gray-800">Fluxo de Caixa</h2>
+
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-6 shadow-lg">
+            <p class="text-gray-600 text-sm font-semibold mb-2">Saldo Atual</p>
+            <h3 id="saldoAtual" class="text-3xl font-bold text-green-600">R$ 0,00</h3>
+          </div>
+          <div class="bg-white rounded-2xl p-6 shadow-lg">
+            <p class="text-gray-600 text-sm font-semibold mb-2">Entradas</p>
+            <h3 id="totalEntradas" class="text-3xl font-bold text-blue-600">R$ 0,00</h3>
+          </div>
+          <div class="bg-white rounded-2xl p-6 shadow-lg">
+            <p class="text-gray-600 text-sm font-semibold mb-2">Saídas</p>
+            <h3 id="totalSaidas" class="text-3xl font-bold text-red-600">R$ 0,00</h3>
+          </div>
+        </div>
+
+        <!-- New Transaction Form -->
+        <div class="bg-white rounded-2xl p-6 shadow-lg">
+          <h3 class="text-lg font-bold text-gray-800 mb-4">Registrar Transação</h3>
+          <form id="transactionForm" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+            <select id="transType" class="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <option value="">Tipo...</option>
+              <option value="entrada">Entrada</option>
+              <option value="saida">Saída</option>
+            </select>
+            <select id="transCategory" class="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <option value="">Categoria...</option>
+            </select>
+            <input type="number" id="transAmount" placeholder="Valor" step="0.01" class="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <input type="text" id="transDescription" placeholder="Descrição" class="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <button type="submit" class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-2 rounded-lg transition-colors">
+              Registrar
+            </button>
+          </form>
+        </div>
+
+        <!-- Transactions Table -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead class="bg-gray-100 border-b">
+                <tr>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Data</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Tipo</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Categoria</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Valor</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Descrição</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="transactionsTableBody" class="divide-y">
+                <!-- Loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stock Page -->
+      <div id="stockPage" class="page-content hidden p-6 space-y-6">
+        <div class="flex justify-between items-center">
+          <h2 class="text-3xl font-bold text-gray-800">Gestão de Estoque</h2>
+          <button class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-2 rounded-lg transition-colors" onclick="openNewStockModal()">
+            <i class="fas fa-plus mr-2"></i>Adicionar Item
+          </button>
+        </div>
+
+        <!-- Stock Alerts -->
+        <div id="stockAlerts" class="space-y-3">
+          <!-- Loaded dynamically -->
+        </div>
+
+        <!-- Stock Table -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead class="bg-gray-100 border-b">
+                <tr>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Produto</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Quantidade</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Unidade</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Mínimo</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Status</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="stockTableBody" class="divide-y">
+                <!-- Loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products Page -->
+      <div id="productsPage" class="page-content hidden p-6 space-y-6">
+        <div class="flex justify-between items-center">
+          <h2 class="text-3xl font-bold text-gray-800">Produtos</h2>
+          <button class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-2 rounded-lg transition-colors" onclick="openNewProductModal()">
+            <i class="fas fa-plus mr-2"></i>Novo Produto
+          </button>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Loaded dynamically -->
+        </div>
+      </div>
+
+      <!-- Reports Page -->
+      <div id="reportsPage" class="page-content hidden p-6 space-y-6">
+        <h2 class="text-3xl font-bold text-gray-800">Relatórios</h2>
+
+        <!-- Period Selection -->
+        <div class="bg-white rounded-2xl p-6 shadow-lg">
+          <div class="flex flex-col md:flex-row gap-4 mb-6">
+            <select id="reportPeriod" class="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <option value="daily">Diário</option>
+              <option value="weekly">Semanal</option>
+              <option value="monthly">Mensal</option>
+            </select>
+            <input type="date" id="reportDate" class="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <button class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-2 rounded-lg transition-colors">
+              Gerar Relatório
+            </button>
+          </div>
+
+          <div class="flex gap-4">
+            <button class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg transition-colors flex items-center">
+              <i class="fas fa-file-pdf mr-2"></i>Exportar PDF
+            </button>
+            <button class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg transition-colors flex items-center">
+              <i class="fas fa-file-excel mr-2"></i>Exportar Excel
+            </button>
+          </div>
+        </div>
+
+        <!-- Report Preview -->
+        <div id="reportPreview" class="bg-white rounded-2xl p-6 shadow-lg">
+          <h3 class="text-lg font-bold text-gray-800 mb-4">Prévia do Relatório</h3>
+          <div id="reportContent" class="space-y-4">
+            <!-- Loaded dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Users Page -->
+      <div id="usersPage" class="page-content hidden p-6 space-y-6">
+        <div class="flex justify-between items-center">
+          <h2 class="text-3xl font-bold text-gray-800">Gerenciar Usuários</h2>
+          <button class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-2 rounded-lg transition-colors" onclick="openNewUserModal()">
+            <i class="fas fa-plus mr-2"></i>Novo Usuário
+          </button>
+        </div>
+
+        <!-- Users Table -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead class="bg-gray-100 border-b">
+                <tr>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Email</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Função</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Status</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody" class="divide-y">
+                <!-- Loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

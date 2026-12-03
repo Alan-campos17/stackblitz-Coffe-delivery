@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Delivery - Gestão de Pedidos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center">
+        <a href="admin.html" class="flex items-center">
+          <i class="fas fa-mug-hot text-2xl text-amber-600 mr-3"></i>
+          <h1 class="text-2xl font-bold text-gray-800">Pedidos</h1>
+        </a>
+      </div>
+      <div class="flex items-center space-x-6">
+        <button id="themeToggle" class="p-2 hover:opacity-75 transition-opacity">
+          <i class="fas fa-moon text-xl"></i>
+        </button>
+        <a href="admin.html" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition-colors">
+          Voltar
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto p-6 space-y-6">
+    <!-- Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-6 shadow-lg">
+        <p class="text-gray-600 text-sm font-semibold mb-2">Pedidos Hoje</p>
+        <h3 id="totalOrders" class="text-3xl font-bold text-amber-600">0</h3>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-lg">
+        <p class="text-gray-600 text-sm font-semibold mb-2">Em Andamento</p>
+        <h3 id="ordersInProgress" class="text-3xl font-bold text-blue-600">0</h3>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-lg">
+        <p class="text-gray-600 text-sm font-semibold mb-2">Entregues</p>
+        <h3 id="deliveredOrders" class="text-3xl font-bold text-green-600">0</h3>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="bg-white rounded-2xl p-6 shadow-lg">
+      <h3 class="text-lg font-bold text-gray-800 mb-4">Filtrar</h3>
+      <div class="flex flex-col md:flex-row gap-4">
+        <select id="statusFilter" class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <option value="">Todos os Status</option>
+          <option value="novo">Novo</option>
+          <option value="preparando">Preparando</option>
+          <option value="entrega">Saiu para Entrega</option>
+          <option value="entregue">Entregue</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+        <input type="date" id="filterDate" class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500">
+        <button id="filterBtn" class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-2 rounded-lg transition-colors">
+          Filtrar
+        </button>
+        <button class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-2 rounded-lg transition-colors" onclick="openNewOrderModal()">
+          <i class="fas fa-plus mr-2"></i>Novo Pedido
+        </button>
+      </div>
+    </div>
+
+    <!-- Orders Cards View -->
+    <div id="ordersContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Loaded dynamically -->
+    </div>
+
+    <!-- Orders Table View Toggle -->
+    <button id="toggleViewBtn" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition-colors mb-4">
+      <i class="fas fa-bars mr-2"></i>Visualização em Tabela
+    </button>
+
+    <!-- Table View (hidden by default) -->
+    <div id="tableView" class="hidden bg-white rounded-2xl shadow-lg overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead class="bg-gray-100 border-b">
+            <tr>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">ID</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Cliente</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Valor</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Status</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Pagamento</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Horário</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody" class="divide-y">
+            <!-- Loaded dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Order Modal -->
+  <div id="newOrderModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center overflow-y-auto">
+    <div class="bg-white rounded-2xl p-8 max-w-2xl w-full mx-4 my-8">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-2xl font-bold text-gray-800">Novo Pedido</h3>
+        <button onclick="closeNewOrderModal()" class="text-gray-600 hover:text-gray-800">
+          <i class="fas fa-times text-2xl"></i>
+        </button>
+      </div>
+
+      <form id="newOrderForm" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Nome do Cliente</label>
+            <input type="text" id="customerName" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500" required>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Telefone</label>
+            <input type="tel" id="customerPhone" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500" required>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Endereço</label>
+          <textarea id="customerAddress" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500 resize-none" rows="2"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Produtos</label>
+          <div id="productsContainer" class="space-y-3 mb-4">
+            <!-- Product items added dynamically -->
+          </div>
+          <button type="button" id="addProductBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors text-sm">
+            <i class="fas fa-plus mr-2"></i>Adicionar Produto
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Método de Pagamento</label>
+            <select id="paymentMethod" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500" required>
+              <option value="">Selecione...</option>
+              <option value="pix">PIX</option>
+              <option value="cartao">Cartão</option>
+              <option value="dinheiro">Dinheiro</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Valor Total</label>
+            <input type="number" id="totalAmount" step="0.01" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-gray-100" readonly>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Observações</label>
+          <textarea id="orderNotes" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500 resize-none" rows="2" placeholder="Ex: Sem açúcar no café..."></textarea>
+        </div>
+
+        <div class="flex gap-4 pt-4">
+          <button type="submit" class="flex-1 bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2 rounded-lg transition-colors">
+            Salvar Pedido
+          </button>
+          <button type="button" onclick="closeNewOrderModal()" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-2 rounded-lg transition-colors">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Details Modal -->
+  <div id="orderDetailsModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center overflow-y-auto">
+    <div class="bg-white rounded-2xl p-8 max-w-2xl w-full mx-4 my-8">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-2xl font-bold text-gray-800">Detalhes do Pedido</h3>
+        <button onclick="closeOrderDetailsModal()" class="text-gray-600 hover:text-gray-800">
+          <i class="fas fa-times text-2xl"></i>
+        </button>
+      </div>
+
+      <div id="orderDetails" class="space-y-4 mb-6">
+        <!-- Loaded dynamically -->
+      </div>
+
+      <div class="bg-gray-100 rounded-lg p-4 mb-6">
+        <h4 class="font-semibold text-gray-800 mb-3">Alterar Status</h4>
+        <select id="statusSelect" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500 mb-3">
+          <option value="novo">Novo Pedido</option>
+          <option value="preparando">Preparando</option>
+          <option value="entrega">Saiu para Entrega</option>
+          <option value="entregue">Entregue</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+        <button id="updateStatusBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg transition-colors">
+          Atualizar Status
+        </button>
+      </div>
+
+      <div class="flex gap-4">
+        <button class="flex-1 bg-green-600 hover:bg-green-700 text-white font-semibold py-2 rounded-lg transition-colors" id="sendWhatsappBtn">
+          <i class="fas fa-whatsapp mr-2"></i>Enviar WhatsApp
+        </button>
+        <button class="flex-1 bg-red-600 hover:bg-red-700 text-white font-semibold py-2 rounded-lg transition-colors" id="deleteOrderBtn">
+          <i class="fas fa-trash mr-2"></i>Deletar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="pedidos.js"></script>
+</body>
+</html>

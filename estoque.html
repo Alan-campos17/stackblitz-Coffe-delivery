@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Delivery - Estoque</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center">
+        <a href="admin.html" class="flex items-center">
+          <i class="fas fa-mug-hot text-2xl text-amber-600 mr-3"></i>
+          <h1 class="text-2xl font-bold text-gray-800">Estoque</h1>
+        </a>
+      </div>
+      <div class="flex items-center space-x-6">
+        <button id="themeToggle" class="p-2 hover:opacity-75 transition-opacity">
+          <i class="fas fa-moon text-xl"></i>
+        </button>
+        <a href="admin.html" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition-colors">
+          Voltar
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto p-6 space-y-6">
+    <!-- Alerts Section -->
+    <div id="alertsContainer" class="space-y-3">
+      <!-- Low stock alerts loaded dynamically -->
+    </div>
+
+    <!-- Add Item Button -->
+    <div class="flex justify-end mb-4">
+      <button class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-2 rounded-lg transition-colors" onclick="openNewStockModal()">
+        <i class="fas fa-plus mr-2"></i>Adicionar Item
+      </button>
+    </div>
+
+    <!-- Stock Items Table -->
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead class="bg-gray-100 border-b">
+            <tr>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Produto</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Quantidade</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Unidade</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Mínimo</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Custo Unit.</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Fornecedor</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Status</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="stockTableBody" class="divide-y">
+            <!-- Loaded dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Stock History -->
+    <div class="bg-white rounded-2xl shadow-lg p-6">
+      <h3 class="text-lg font-bold text-gray-800 mb-4">Histórico de Movimentações</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead class="bg-gray-100 border-b">
+            <tr>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Data</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Produto</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Quantidade</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Motivo</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody" class="divide-y">
+            <!-- Loaded dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Stock Item Modal -->
+  <div id="newStockModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center overflow-y-auto">
+    <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 my-8">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-2xl font-bold text-gray-800">Novo Item de Estoque</h3>
+        <button onclick="closeNewStockModal()" class="text-gray-600 hover:text-gray-800">
+          <i class="fas fa-times text-2xl"></i>
+        </button>
+      </div>
+
+      <form id="newStockForm" class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Nome do Produto</label>
+          <input type="text" id="stockName" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500" required>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Unidade</label>
+          <select id="stockUnit" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500" required>
+            <option value="">Selecione...</option>
+            <option value="kg">Quilograma (kg)</option>
+            <option value="litro">Litro (L)</option>
+            <option value="unidade">Unidade</option>
+            <option value="pacote">Pacote</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Quantidade Inicial</label>
+          <input type="number" id="stockQuantity" step="0.01" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500" required>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Quantidade Mínima</label>
+          <input type="number" id="stockMinimum" step="0.01" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500" required>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Custo por Unidade</label>
+          <input type="number" id="stockCost" step="0.01" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500" required>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Fornecedor</label>
+          <input type="text" id="stockSupplier" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder="Opcional">
+        </div>
+
+        <div class="flex gap-4 pt-4">
+          <button type="submit" class="flex-1 bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2 rounded-lg transition-colors">
+            Salvar
+          </button>
+          <button type="button" onclick="closeNewStockModal()" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-2 rounded-lg transition-colors">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Update Stock Modal -->
+  <div id="updateStockModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center overflow-y-auto">
+    <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 my-8">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-2xl font-bold text-gray-800">Atualizar Estoque</h3>
+        <button onclick="closeUpdateStockModal()" class="text-gray-600 hover:text-gray-800">
+          <i class="fas fa-times text-2xl"></i>
+        </button>
+      </div>
+
+      <form id="updateStockForm" class="space-y-4">
+        <div id="updateStockInfo" class="bg-gray-100 p-4 rounded-lg mb-4">
+          <!-- Item info loaded dynamically -->
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Tipo de Movimento</label>
+          <select id="movementType" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500" required>
+            <option value="">Selecione...</option>
+            <option value="entrada">Entrada (Compra)</option>
+            <option value="saida">Saída (Uso)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Quantidade</label>
+          <input type="number" id="movementQuantity" step="0.01" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500" required>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Motivo</label>
+          <input type="text" id="movementReason" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder="Ex: Compra ao fornecedor...">
+        </div>
+
+        <div class="flex gap-4 pt-4">
+          <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg transition-colors">
+            Atualizar
+          </button>
+          <button type="button" onclick="closeUpdateStockModal()" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-2 rounded-lg transition-colors">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="estoque.js"></script>
+</body>
+</html>
