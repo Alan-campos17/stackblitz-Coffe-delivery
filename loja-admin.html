@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Delivery - Gestão da Loja</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .la-tab { padding: .5rem 1rem; border-radius: .6rem; font-weight: 600; color: #3e2723; background: #f4e4c1; margin: 0 .25rem .5rem 0; }
+    .la-tab.on { background: #3e2723; color: #f4e4c1; }
+    .la-card { background: #fff; border-radius: .8rem; padding: 1rem; box-shadow: 0 1px 4px rgba(0,0,0,.12); margin-bottom: .75rem; color: #2b1b17; }
+    .la-in { border: 1px solid #c9a27a; border-radius: .5rem; padding: .45rem .6rem; background: #fffaf0; color: #2b1b17; width: 100%; }
+    .la-btn { background: #e8923a; color: #2b1b17; font-weight: 700; border-radius: .5rem; padding: .45rem .9rem; }
+    .la-btn.sec { background: #f4e4c1; } .la-btn.del { background: #b3261e; color: #fff; }
+    .la-badge { font-size: .75rem; padding: .1rem .55rem; border-radius: 999px; background: #f4e4c1; color: #3e2723; font-weight: 600; }
+    .la-badge.ok { background: #c8e6c9; color: #1b5e20; } .la-badge.bad { background: #ffcdd2; color: #b71c1c; } .la-badge.wait { background: #ffe0b2; color: #8a4b00; }
+    .la-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .5rem; align-items: end; }
+    #laToast { position: fixed; top: 1rem; right: 1rem; z-index: 90; } #laToast div { background: #2e7d32; color: #fff; padding: .6rem 1rem; border-radius: .6rem; margin-top: .4rem; } #laToast .bad { background: #b3261e; }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <nav class="bg-white shadow-md sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="admin.html" class="font-bold text-amber-900"><i class="fas fa-coffee mr-2"></i>Coffee Delivery · Gestão da Loja</a>
+      <div class="flex gap-3 text-sm"><a href="admin.html" class="text-amber-700">Painel</a><a href="index.html" class="text-amber-700">Ver loja</a><button id="laLogout" class="text-amber-700 hidden">Sair</button></div>
+    </div>
+  </nav>
+  <main class="max-w-5xl mx-auto p-4">
+    <div id="laLogin" class="la-card max-w-sm mx-auto mt-8 hidden">
+      <h2 class="text-xl font-bold mb-3">Entrar na gestão</h2>
+      <form id="laLoginForm" class="space-y-3"><input class="la-in" type="email" placeholder="E-mail" required><input class="la-in" type="password" placeholder="Senha" required><button class="la-btn w-full" type="submit">Entrar</button></form>
+      <p class="text-sm mt-3 text-gray-600">Só contas da equipe (admin ou funcionário) têm acesso.</p>
+    </div>
+    <div id="laMsg" class="la-card hidden"></div>
+    <div id="laApp" class="hidden"><div id="laTabs" class="mb-3"></div><div id="laBody"></div></div>
+  </main>
+  <div id="laToast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="catalog.js"></script>
+  <script src="loja-admin.js"></script>
+</body>
+</html>
