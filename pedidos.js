@@ -1,7 +1,7 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/+esm';
 
-const SUPABASE_URL = localStorage.getItem('SUPABASE_URL') || 'YOUR_SUPABASE_URL';
-const SUPABASE_KEY = localStorage.getItem('SUPABASE_KEY') || 'YOUR_SUPABASE_KEY';
+const SUPABASE_URL = (window.CAFE_CONFIG && window.CAFE_CONFIG.supabaseUrl) || localStorage.getItem('SUPABASE_URL') || 'YOUR_SUPABASE_URL';
+const SUPABASE_KEY = (window.CAFE_CONFIG && window.CAFE_CONFIG.supabaseAnonKey) || localStorage.getItem('SUPABASE_KEY') || 'YOUR_SUPABASE_KEY';
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -372,7 +372,7 @@ async function updateOrderStatus() {
 
 async function sendWhatsappNotification(order) {
   try {
-    const apiUrl = `${localStorage.getItem('SUPABASE_URL')}/functions/v1/send-order-whatsapp`;
+    const apiUrl = `${SUPABASE_URL}/functions/v1/send-order-whatsapp`;
 
     const response = await fetch(apiUrl, {
       method: 'POST',
