@@ -8,7 +8,12 @@
   const $ = (id) => document.getElementById(id);
   const ST = { novo: 'Novo', preparando: 'Preparando', entrega: 'Em entrega', entregue: 'Entregue', cancelado: 'Cancelado' };
   const KIND = { earn: 'Cashback recebido', spend: 'Cashback usado', refund_spend: 'Cashback devolvido (cancelamento)', reverse_earn: 'Cashback estornado' };
-  const fail = (e) => toast(e && e.message ? e.message : 'Erro inesperado.', true);
+  const ERR = [[/invalid login credentials/i, 'E-mail ou senha incorretos.'], [/already registered|already been registered/i, 'Este e-mail já tem conta. Use Entrar.'],
+    [/email not confirmed/i, 'Confirme seu e-mail pelo link que enviamos antes de entrar.'], [/at least \d+ characters/i, 'A senha precisa ter pelo menos 6 caracteres.'],
+    [/rate limit|only request this after/i, 'Muitas tentativas. Aguarde alguns minutos e tente de novo.'], [/signups? not allowed|signup.*disabled/i, 'Cadastro desativado no momento.'],
+    [/invalid format|unable to validate email/i, 'E-mail inválido.'], [/failed to fetch|network/i, 'Sem conexão com o servidor. Tente de novo.']];
+  const ptErr = (m) => { const f = ERR.find(([re]) => re.test(m || '')); return f ? f[1] : m || 'Erro inesperado.'; };
+  const fail = (e) => toast(ptErr(e && e.message), true);
   const date = (d) => new Date(d).toLocaleDateString('pt-BR');
 
   async function refresh() {

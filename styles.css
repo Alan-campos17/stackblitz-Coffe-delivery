@@ -350,3 +350,7 @@ html.dark-mode #themeToggle {
 /* Etapa 3 */
 .cd-qr { display: block; width: 220px; max-width: 70%; margin: 1rem auto .5rem; background: #fff; padding: .5rem; border-radius: .5rem; }
 #pixCode { font-size: .75rem; }
+
+/* WhatsApp com texto */
+#waFloat { width: auto; height: auto; border-radius: 999px; padding: .65rem 1rem; gap: .5rem; font-size: 1.5rem; }
+#waFloat span { font-size: .85rem; font-weight: 700; }
